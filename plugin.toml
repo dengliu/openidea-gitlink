@@ -1,20 +1,37 @@
 id = "dengliu.gitlink"
 name = "GitLink"
-version = "0.2.0"
+version = "0.2.1"
 icon = "icons/gitlink-logo.svg"
 description = "Opens or copies a remote link (or Markdown link) to a file, line selection, directory or commit on GitHub, GitLab, Bitbucket, Codeberg, Forgejo, Gitea, Gitee, Gogs, Azure DevOps, sourcehut, Gerrit, or a custom URL template."
 authors = ["Deng Liu"]
 homepage = "https://github.com/dengliu/openidea-gitlink"
 license = "MIT"
 change-notes = """
+0.2.1 — add marketplace screenshots and animated workflow preview (plugin API 1.26).
 0.2.0 - resolve file, directory and commit links against the selected worktree in multi-repository projects (plugin API 1.16).
 0.1.2 — add custom GitLink plugin icon (icons/gitlink-logo.svg).
 0.1.1 — resolve SSH Host aliases from ~/.ssh/config and hostAliases setting, and normalize SSH-only endpoints (ssh.github.com, altssh.gitlab.com, ssh.dev.azure.com).
 """
 categories = ["vcs", "tools"]
-engines.openidea = "^1.16"
+engines.openidea = "^1.26"
 wasm = "dist/plugin.wasm"
 activation = ["on-command:*"]
+
+[[screenshots]]
+path = "screenshots/editor-context-menu.png"
+alt = "Editor context menu on a selected line range offering GitLink: Open in Browser, Copy Link, and Copy Markdown Link"
+
+[[screenshots]]
+path = "screenshots/copy-markdown-demo.webp"
+alt = "Animated demo: copying a GitHub line-range Markdown permalink from the editor and a directory permalink from the Project tree"
+
+[[screenshots]]
+path = "screenshots/command-palette.png"
+alt = "Find Action listing all six GitLink commands for file, line selection, directory, and commit links"
+
+[[screenshots]]
+path = "screenshots/settings.png"
+alt = "GitLink settings page with hosting platform auto-detection, SSH host alias mappings, and custom URL templates"
 
 [capabilities]
 required = ["project.read", "editor.read", "vcs.read", "clipboard"]
